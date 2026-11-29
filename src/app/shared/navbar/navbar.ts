@@ -11,6 +11,10 @@ interface ThemeOption {
   image?: string;
 }
 
+const DEFAULT_THEME = 'batman';
+// Only explicit picks are stored; a new key ignores themes auto-saved by older versions.
+const THEME_KEY = 'theme-choice';
+
 @Component({
   selector: 'app-navbar',
   imports: [MatButtonModule, MatIconModule, MatMenuModule, RouterLink, RouterLinkActive],
@@ -44,7 +48,7 @@ export class Navbar implements OnInit {
     { label: 'Mini Projects', path: '/mini-projects' },
   ];
 
-  readonly currentThemeId = signal('developer');
+  readonly currentThemeId = signal(DEFAULT_THEME);
   readonly currentTheme = computed(
     () => this.themes.find((t) => t.id === this.currentThemeId()) ?? this.themes[0],
   );
@@ -52,7 +56,7 @@ export class Navbar implements OnInit {
   readonly scrollProgress = signal(0);
 
   ngOnInit() {
-    this.setTheme(localStorage.getItem('user-theme') ?? 'developer');
+    this.applyTheme(localStorage.getItem(THEME_KEY) ?? DEFAULT_THEME);
     this.onScroll();
   }
 
@@ -64,11 +68,15 @@ export class Navbar implements OnInit {
   }
 
   setTheme(themeId: string) {
+    localStorage.setItem(THEME_KEY, themeId);
+    this.applyTheme(themeId);
+  }
+
+  private applyTheme(themeId: string) {
     if (!this.themes.some((t) => t.id === themeId)) {
-      themeId = 'developer';
+      themeId = DEFAULT_THEME;
     }
     this.currentThemeId.set(themeId);
-    localStorage.setItem('user-theme', themeId);
 
     document.body.classList.remove(...this.themes.map((t) => `theme-${t.id}`));
     document.body.classList.add(`theme-${themeId}`);
