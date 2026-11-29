@@ -14,6 +14,7 @@ import { Footer } from './shared/footer/footer';
 export class App implements OnInit {
   private router = inject(Router);
   private cachedLocationData: any = null;
+  readonly reactorSegments = Array.from({ length: 10 }, (_, i) => i * 36);
 
   ngOnInit() {
     // Force refresh if a new version is deployed

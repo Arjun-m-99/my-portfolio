@@ -90,26 +90,26 @@ section {
 
 /* Iron Man (Stark HUD - Metallic Crimson & Arc Reactor Cyan) */
 .theme-ironman {
-  --bg-color: #1a0a0a;
-  --text-primary: #ffe1e1;
-  --text-secondary: #ff9f9f;
-  --brand-blue: #00e5ff;
+  --bg-color: #140708;
+  --text-primary: #fff1e6;
+  --text-secondary: #d6a497;
+  --brand-blue: #e8262d;
   --accent: #ffc531;
-  --card-bg: #2a0f0f;
-  --card-border: #8b1a1a;
-  --on-brand: #1a0a0a;
+  --card-bg: #210a0c;
+  --card-border: #5c1418;
+  --on-brand: #1a0505;
 }
 
-/* Batman (The Dark Knight - Obsidian & Bat-Signal Yellow) */
+/* Batman (Gotham night - Gunmetal & Bat-Signal Yellow) */
 .theme-batman {
-  --bg-color: #050505;
-  --text-primary: #e8e8e8;
-  --text-secondary: #8f8f8f;
-  --brand-blue: #ffd700;
-  --accent: #ff9800;
-  --card-bg: #0d0d0d;
-  --card-border: #262626;
-  --on-brand: #050505;
+  --bg-color: #07080b;
+  --text-primary: #e6e8ec;
+  --text-secondary: #8b93a1;
+  --brand-blue: #ffd60a;
+  --accent: #7d8ba3;
+  --card-bg: #0f1115;
+  --card-border: #262a33;
+  --on-brand: #07080b;
 }
 
 /* Derived tokens shared by every theme */
