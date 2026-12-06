@@ -140,6 +140,19 @@ p { margin: 0; }
 
 .job h3 { display: inline; color: #111827; }
 
+.row h3 { display: inline; }
+
+.ico {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.35em;
+  vertical-align: -0.14em;
+  fill: var(--accent-soft);
+  flex-shrink: 0;
+}
+
+.row .ico { fill: var(--accent); width: 1.05em; height: 1.05em; }
+
 .job-title { font-weight: 500; color: var(--muted); }
 
 .project { margin-top: 0.35rem; break-inside: avoid; }

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Resume } from './resume';
+import { calculateExperienceYears } from '../../core/data/profile';
 
 describe('Resume', () => {
   let fixture: ComponentFixture<Resume>;
@@ -18,6 +19,13 @@ describe('Resume', () => {
     expect(el.querySelector('.job .period')?.textContent).toContain('Jul 2023');
     expect(el.textContent).toContain('Education');
     expect(el.textContent).not.toContain('Prompt Engineering');
+  });
+
+  it('sums experience from job dates and rounds down', () => {
+    // Nexgile 16 + Rudrani 4 + FS Technosol (Jul 2023 - Sep 2027) 51 = 71 months
+    expect(calculateExperienceYears(new Date(2027, 8, 15))).toBe(5);
+    // One more month reaches 72 months
+    expect(calculateExperienceYears(new Date(2027, 9, 15))).toBe(6);
   });
 
   it('prints with a resume file name and restores the page title', () => {

@@ -1,17 +1,28 @@
 export const PROFILE = {
   name: 'Mallikarjuna',
   role: '.NET Full Stack Developer',
-  careerStart: '2023-07-01',
   linkedIn: 'https://www.linkedin.com/in/i-am-mallikarjuna/',
   email: 'mallikarjun.akunuri1999@gmail.com',
   whatsApp: 'https://wa.me/917989202940',
   phone: '+91 79892 02940',
 };
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Month index (year * 12 + month) for "Jul 2023", or the current month for "Present". */
+function monthIndex(label: string, now: Date): number {
+  const [mon, year] = label.trim().split(/\s+/);
+  if (!year) return now.getFullYear() * 12 + now.getMonth();
+  return Number(year) * 12 + MONTHS.indexOf(mon.slice(0, 3));
+}
+
+/** Total years across all jobs in RESUME.experience (months inclusive), rounded down. */
 export function calculateExperienceYears(now = new Date()): number {
-  const diffInMs = now.getTime() - new Date(PROFILE.careerStart).getTime();
-  const diffInYears = diffInMs / (1000 * 60 * 60 * 24 * 365.25);
-  return Math.round(diffInYears + 1.3);
+  const months = RESUME.experience.reduce((total, job) => {
+    const [start, end] = job.period.split(/\s*[–-]\s*/);
+    return total + monthIndex(end, now) - monthIndex(start, now) + 1;
+  }, 0);
+  return Math.floor(months / 12);
 }
 
 export interface Project {
