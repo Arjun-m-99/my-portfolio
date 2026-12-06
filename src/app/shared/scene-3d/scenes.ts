@@ -4,6 +4,8 @@ import * as THREE from 'three';
 interface ThemeScene {
   group: THREE.Group;
   update(t: number): void;
+  /** Optional screen-aware placement; gets the visible half-width/height at z = 0 and skips auto-scaling. */
+  layout?(halfW: number, halfH: number): void;
 }
 
 /** Right half of the bat outline as [control, end] quadratic segments; the left half is mirrored. */
@@ -105,6 +107,7 @@ function ironman(): ThemeScene {
 
 function batman(): ThemeScene {
   const g = new THREE.Group();
+  const yellow = '#ffd60a';
   const batGeo = new THREE.ExtrudeGeometry(batShape(), {
     depth: 0.25,
     curveSegments: 16,
@@ -114,37 +117,72 @@ function batman(): ThemeScene {
     bevelSegments: 2,
   });
   batGeo.center();
-  batGeo.scale(1.55, 1.55, 1.55);
-  const emblem = new THREE.Group();
-  emblem.add(
+  batGeo.scale(1.25, 1.25, 1.25);
+
+  // Bat signal projected in the sky: glowing disc with the emblem in front of it.
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 64), glowMat(yellow, 0.55));
+  disc.scale.set(2.7, 1.7, 1);
+  disc.position.z = -0.4;
+  const corona = new THREE.Mesh(new THREE.CircleGeometry(1, 64), glowMat(yellow, 0.12));
+  corona.scale.set(3.4, 2.2, 1);
+  corona.position.z = -0.5;
+  const signal = new THREE.Group();
+  signal.add(
+    corona,
+    disc,
     new THREE.Mesh(batGeo, new THREE.MeshStandardMaterial({ color: '#15171c', metalness: 0.7, roughness: 0.35 })),
-    new THREE.LineSegments(new THREE.EdgesGeometry(batGeo, 30), lineMat('#ffd60a', 0.6)),
+    new THREE.LineSegments(new THREE.EdgesGeometry(batGeo, 30), lineMat(yellow, 0.6)),
   );
 
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 64), glowMat('#ffd60a', 0.55));
-  disc.scale.set(4.4, 2.7, 1);
-  disc.position.z = -2.8;
+  // Searchlight: unit cones with the tip at the origin and the base at y = 1, stretched toward the signal.
+  const cone = () => {
+    const geo = new THREE.ConeGeometry(1, 1, 48, 1, true);
+    geo.rotateX(Math.PI);
+    geo.translate(0, 0.5, 0);
+    // Fade along the beam (additive blending, so darker = more transparent).
+    const pos = geo.getAttribute('position');
+    const col = new Float32Array(pos.count * 3).map((_, i) => 1 - 0.8 * pos.getY(Math.floor(i / 3)));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return geo;
+  };
+  const beamMat = (o: number) => Object.assign(glowMat(yellow, o), { side: THREE.DoubleSide, vertexColors: true });
+  const outerBeam = new THREE.Mesh(cone(), beamMat(0.08));
+  const innerBeam = new THREE.Mesh(cone(), beamMat(0.1));
+  const lamp = new THREE.Mesh(new THREE.CircleGeometry(1, 48), glowMat('#fff3b0', 0.8));
+  const lampGlow = new THREE.Mesh(new THREE.CircleGeometry(1, 48), glowMat(yellow, 0.25));
 
-  const beamMat = glowMat('#ffd60a', 0.06);
-  beamMat.side = THREE.DoubleSide;
-  const beam = new THREE.Mesh(new THREE.ConeGeometry(2.6, 9, 48, 1, true), beamMat);
-  beam.rotation.x = -Math.PI / 2;
-  beam.position.z = -7.4;
+  const light = new THREE.PointLight(yellow, 25, 10);
+  g.add(outerBeam, innerBeam, lampGlow, lamp, signal, light);
 
-  const signal = new THREE.Group();
-  signal.add(disc, beam);
-  const light = new THREE.PointLight('#ffd60a', 25, 10);
-  light.position.set(0, 1.5, 3);
-  g.add(signal, emblem, light);
-
+  const up = new THREE.Vector3(0, 1, 0);
   return {
     group: g,
+    layout(halfW, halfH) {
+      const narrow = halfW < halfH;
+      const k = Math.min(halfW * 0.42, halfH * 0.6) / 2.7;
+      signal.scale.setScalar(Math.min(k, 1.2));
+      signal.position.set(halfW * (narrow ? 0.3 : 0.48), halfH * (narrow ? 0.5 : 0.42), -1);
+      const src = new THREE.Vector3(-halfW * 0.98, -halfH * 0.98, -1);
+      lamp.position.copy(src);
+      lamp.scale.setScalar(0.12);
+      lampGlow.position.copy(src);
+      lampGlow.scale.setScalar(0.3);
+      light.position.set(signal.position.x, signal.position.y, 2.5);
+      const dir = signal.position.clone().sub(src);
+      const len = dir.length();
+      const q = new THREE.Quaternion().setFromUnitVectors(up, dir.normalize());
+      const r = 1.7 * signal.scale.x;
+      for (const [beam, w] of [[outerBeam, 1], [innerBeam, 0.55]] as const) {
+        beam.position.copy(src);
+        beam.quaternion.copy(q);
+        beam.scale.set(r * w, len, r * w);
+      }
+    },
     update(t) {
-      emblem.rotation.y = Math.sin(t * 0.4) * 0.55;
-      emblem.position.y = Math.sin(t * 0.8) * 0.08;
-      signal.rotation.y = Math.sin(t * 0.4) * 0.25;
-      (disc.material as THREE.MeshBasicMaterial).opacity =
-        0.45 + Math.sin(t * 3.1) * 0.04 + Math.sin(t * 7.3) * 0.02;
+      const flicker = Math.sin(t * 3.1) * 0.04 + Math.sin(t * 7.3) * 0.02;
+      (disc.material as THREE.MeshBasicMaterial).opacity = 0.5 + flicker;
+      (innerBeam.material as THREE.MeshBasicMaterial).opacity = 0.1 + flicker * 0.3;
+      lampGlow.scale.setScalar(0.3 + Math.sin(t * 2.2) * 0.03);
     },
   };
 }
@@ -274,7 +312,7 @@ const BUILDERS: Record<string, () => ThemeScene> = {
 /** Canvas opacity per theme, so the scene stays behind the content. */
 const OPACITY: Record<string, number> = {
   ironman: 0.42,
-  batman: 0.32,
+  batman: 0.4,
   developer: 0.4,
   enterprise: 0.35,
   minimalist: 0.22,
@@ -310,7 +348,10 @@ export function createBackdrop(canvas: HTMLCanvasElement, reducedMotion: boolean
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    if (current) {
+    if (current?.layout) {
+      const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+      current.layout(halfH * camera.aspect, halfH);
+    } else if (current) {
       current.group.scale.setScalar(camera.aspect > 1.2 ? 1.25 : Math.max(0.55, camera.aspect * 0.95));
     }
     if (reducedMotion) frame();
