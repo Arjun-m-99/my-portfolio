@@ -41,14 +41,9 @@
 }
 
 .brand-mark {
-    display: grid;
-    place-items: center;
     width: 36px;
     height: 36px;
-    border-radius: 11px;
-    background: var(--gradient);
-    color: var(--on-brand);
-    font: 700 1.1rem var(--font-display);
+    border-radius: 50%;
     box-shadow: var(--glow);
     transition: transform 0.3s ease;
 }
