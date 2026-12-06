@@ -7,10 +7,10 @@
 
     <nav class="desktop-menu" aria-label="Primary">
       @for (link of sectionLinks; track link.href) {
-        <a class="nav-link" [href]="link.href"><mat-icon>{{ link.icon }}</mat-icon>{{ link.label }}</a>
+        <a class="nav-link" [href]="link.href"><mat-icon fontSet="material-symbols-outlined">{{ link.icon }}</mat-icon>{{ link.label }}</a>
       }
       @for (link of routeLinks; track link.path) {
-        <a class="nav-link" [routerLink]="link.path" routerLinkActive="active"><mat-icon>{{ link.icon }}</mat-icon>{{ link.label }}</a>
+        <a class="nav-link" [routerLink]="link.path" routerLinkActive="active"><mat-icon fontSet="material-symbols-outlined">{{ link.icon }}</mat-icon>{{ link.label }}</a>
       }
     </nav>
 
@@ -46,9 +46,9 @@
 
 <mat-menu #mobileMenu="matMenu" xPosition="before">
   @for (link of sectionLinks; track link.href) {
-    <a mat-menu-item [href]="link.href"><mat-icon>{{ link.icon }}</mat-icon><span>{{ link.label }}</span></a>
+    <a mat-menu-item [href]="link.href"><mat-icon fontSet="material-symbols-outlined">{{ link.icon }}</mat-icon><span>{{ link.label }}</span></a>
   }
   @for (link of routeLinks; track link.path) {
-    <a mat-menu-item [routerLink]="link.path"><mat-icon>{{ link.icon }}</mat-icon><span>{{ link.label }}</span></a>
+    <a mat-menu-item [routerLink]="link.path"><mat-icon fontSet="material-symbols-outlined">{{ link.icon }}</mat-icon><span>{{ link.label }}</span></a>
   }
 </mat-menu>
