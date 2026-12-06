@@ -40,11 +40,13 @@ export class App implements OnInit {
       const storedVersion = localStorage.getItem('app_version');
 
       if (storedVersion !== currentVersion) {
-        console.log('New version detected! Updating...');
         localStorage.setItem('app_version', currentVersion);
 
-        // Clear cache and reload
-        window.location.reload();
+        // First-time visitors already have the latest build; only reload returning ones.
+        if (storedVersion !== null) {
+          console.log('New version detected! Updating...');
+          window.location.reload();
+        }
       }
     } catch (error) {
       console.error('Version check failed', error);

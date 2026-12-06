@@ -317,3 +317,28 @@ h1, h2, h3, h4 {
 
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Printing (e.g. resume "Download PDF"): only the page content, on white paper */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  app-navbar,
+  app-footer,
+  .backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .main-container {
+    padding: 0 !important;
+  }
+}

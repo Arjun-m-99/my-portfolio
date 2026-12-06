@@ -5,6 +5,7 @@ export const PROFILE = {
   linkedIn: 'https://www.linkedin.com/in/i-am-mallikarjuna/',
   email: 'mallikarjun.akunuri1999@gmail.com',
   whatsApp: 'https://wa.me/917989202940',
+  phone: '+91 79892 02940',
 };
 
 export function calculateExperienceYears(now = new Date()): number {
@@ -84,6 +85,81 @@ export const PROJECTS: Project[] = [
     },
   },
 ];
+
+/**
+ * Resume-only content. Bullets are condensed from PROJECTS above.
+ * Fill in `period` (e.g. 'Jul 2023 – Present'), `location` and `education`; empty values are hidden.
+ */
+export const RESUME = {
+  location: '',
+  summary:
+    'Full stack developer specialising in turning complex business requirements into scalable enterprise applications with C#, .NET, Angular and SQL Server. ' +
+    'Experienced in financial-services platforms, service-oriented back-ends, third-party API integrations and AI-assisted development workflows.',
+  experience: [
+    {
+      company: 'FS Technosol LLP',
+      period: '',
+      projects: [
+        {
+          title: 'Enterprise Lending & Dealer Platform',
+          role: '.NET Developer',
+          highlights: [
+            'Built new WPF screens (MVC / MVVM) and a CRM dealer module with dedicated schema objects on .NET Framework 4.8.',
+            'Maintained a layer of ~60 ASP.NET / WCF and REST services on IIS integrating credit bureaus, payments, Twilio, SendGrid, SignNow, Telerik and GenAI providers.',
+            'Wrote T-SQL stored procedures, functions and views to team standards, reducing data-retrieval latency by ~30%.',
+            'Ran an AI-assisted development, code-review and QA workflow (Claude Code, GitHub Copilot) with PowerShell automation for ticket routing and sandbox database promotion.',
+          ],
+        },
+        {
+          title: 'Self-Service Auto Loan Borrower Portal',
+          role: '.NET Full Stack Developer',
+          highlights: [
+            'Built an Angular SPA (NgRx, Angular Material, Tailwind) guiding borrowers through OTP sign-in, offer review, document upload, e-signing and AutoPay enrollment.',
+            'Integrated the Veriff SDK for identity verification and a versioned C# REST API writing to the loan-origination database.',
+            'Moved loan completion from the dealership and phone calls to a paperless online flow, reducing manual follow-up for staff.',
+          ],
+        },
+        {
+          title: 'Multi-Site Enterprise Web Platform',
+          role: '.NET Developer',
+          highlights: [
+            'Developed and supported 5 interconnected enterprise websites on C#, .NET MVC and shared web services.',
+            'Optimised MSSQL stored procedures and functions for heavy CRUD workloads, improving API response times by ~25%.',
+          ],
+        },
+      ],
+    },
+    {
+      company: 'Rudrani Technologies',
+      period: '',
+      projects: [
+        {
+          title: 'Traveler Ticket Booking',
+          role: '.NET Full Stack Developer',
+          highlights: [
+            'Designed the .NET Core API for flight, bus and hotel bookings with JWT authentication.',
+            'Integrated third-party real-time availability and pricing APIs using asynchronous calls to keep latency low.',
+          ],
+        },
+      ],
+    },
+    {
+      company: 'Nexgile Technologies',
+      period: '',
+      projects: [
+        {
+          title: 'Agxcel Application',
+          role: 'Associate Software Engineer',
+          highlights: [
+            'Developed responsive Angular screens to control field machinery and fertilizer Injection Units.',
+            'Integrated .NET Core APIs with senior developers in Agile sprints; zero critical production failures at rollout.',
+          ],
+        },
+      ],
+    },
+  ],
+  education: [] as { degree: string; institution: string; period: string }[],
+};
 
 export const SKILL_GROUPS = [
   {
