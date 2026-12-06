@@ -2,8 +2,8 @@ import { Component, computed, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Reveal } from '../../shared/reveal/reveal';
 
-// Games live in the separate html-games repo, served by its own GitHub Pages site.
-const GAMES = 'https://i-am-mallikarjuna.github.io/html-games';
+// Games live in the separate retro-games repo, served by its own GitHub Pages site.
+const GAMES = 'https://i-am-mallikarjuna.github.io/retro-games';
 
 @Component({
   selector: 'app-playground',
