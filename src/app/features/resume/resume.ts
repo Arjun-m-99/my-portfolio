@@ -14,15 +14,23 @@ export class Resume {
 
   readonly profile = PROFILE;
   readonly resume = RESUME;
-  readonly skillGroups = SKILL_GROUPS;
+  readonly skillGroups = SKILL_GROUPS.map((g) => ({
+    name: g.name,
+    skills: g.skills.filter((s) => !RESUME.skillsExclude.includes(s)),
+  }));
   readonly experienceYears = calculateExperienceYears();
-  readonly linkedInLabel = PROFILE.linkedIn.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  readonly linkedInLabel = this.shortUrl(PROFILE.linkedIn);
+  readonly portfolioLabel = this.shortUrl(RESUME.portfolio);
 
   download() {
     // The browser uses the page title as the default PDF file name.
     const originalTitle = this.document.title;
-    this.document.title = `${PROFILE.name.replace(/\s+/g, '_')}_Resume`;
+    this.document.title = `${RESUME.fullName.replace(/\s+/g, '_')}_Resume`;
     window.print();
     this.document.title = originalTitle;
+  }
+
+  private shortUrl(url: string) {
+    return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   }
 }

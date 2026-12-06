@@ -11,11 +11,13 @@ describe('Resume', () => {
     await fixture.whenStable();
   });
 
-  it('renders every company and hides empty education', () => {
+  it('renders every company with its dates and the education section', () => {
     const el: HTMLElement = fixture.nativeElement;
     const companies = Array.from(el.querySelectorAll('.job h3')).map((h) => h.textContent?.trim());
     expect(companies).toEqual(['FS Technosol LLP', 'Rudrani Technologies', 'Nexgile Technologies']);
-    expect(el.textContent).not.toContain('Education');
+    expect(el.querySelector('.job .period')?.textContent).toContain('Jul 2023');
+    expect(el.textContent).toContain('Education');
+    expect(el.textContent).not.toContain('Prompt Engineering');
   });
 
   it('prints with a resume file name and restores the page title', () => {
@@ -25,7 +27,7 @@ describe('Resume', () => {
 
     fixture.componentInstance.download();
 
-    expect(titleDuringPrint).toBe('Mallikarjuna_Resume');
+    expect(titleDuringPrint).toBe('Mallikarjuna_Rao_Akunuri_Resume');
     expect(document.title).toBe('Portfolio');
   });
 });

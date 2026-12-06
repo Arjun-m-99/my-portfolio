@@ -321,7 +321,7 @@ h1, h2, h3, h4 {
 /* Printing (e.g. resume "Download PDF"): only the page content, on white paper */
 @page {
   size: A4;
-  margin: 12mm 14mm;
+  margin: 10mm 12mm;
 }
 
 @media print {

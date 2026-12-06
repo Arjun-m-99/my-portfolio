@@ -44,7 +44,7 @@ export const PROJECTS: Project[] = [
     techStack: ['Angular', 'NgRx', 'Angular Material', 'Tailwind CSS', 'TypeScript', 'C#', 'REST / JSON', 'IIS', 'MSSQL', 'Veriff'],
     caseStudy: {
       challenge: 'Borrowers who applied through a dealer had to finish their loan with paperwork at the dealership or calls with staff, which slowed funding and created manual work for the operations team.',
-      solution: 'Built a single-page Angular app styled with Tailwind and Angular Material, with NgRx managing state across a multi-step borrower journey: email verification and one-time-passcode sign-in, offer review and optional products, identity verification via the Veriff SDK, vehicle, employment and military-status checks, document upload, contract signing and AutoPay/paperless enrollment. The code is organised into core (services, guards, store), feature-per-step and shared modules. All data flows through a versioned REST API into the loan-origination database, so staff see each completed step immediately in the internal servicing platform. Deployed as an Angular build served from IIS.',
+      solution: 'Built a single-page Angular app styled with Tailwind and Angular Material, with NgRx managing state across a multi-step borrower journey: email verification and one-time-passcode sign-in, offer review and optional products, identity verification via the Veriff SDK, vehicle, employment and military-status checks, document upload, contract signing and AutoPay/paperless enrollment. The code is organized into core (services, guards, store), feature-per-step and shared modules. All data flows through a versioned REST API into the loan-origination database, so staff see each completed step immediately in the internal servicing platform. Deployed as an Angular build served from IIS.',
       outcome: 'Moved loan completion from the dealership and phone to a secure, guided online flow, reducing manual follow-up for staff and giving borrowers a faster, paperless path to funding.',
     },
   },
@@ -87,24 +87,27 @@ export const PROJECTS: Project[] = [
 ];
 
 /**
- * Resume-only content. Bullets are condensed from PROJECTS above.
- * Fill in `period` (e.g. 'Jul 2023 – Present'), `location` and `education`; empty values are hidden.
+ * Resume-only content. Bullets are condensed from PROJECTS above; empty values are hidden.
  */
 export const RESUME = {
-  location: '',
+  fullName: 'Mallikarjuna Rao Akunuri',
+  location: 'Hyderabad, India',
+  portfolio: 'https://i-am-mallikarjuna.github.io/my-portfolio/',
+  // Portfolio skills that are too vague for a resume.
+  skillsExclude: ['Agentic Workflows', 'Prompt Engineering'],
   summary:
-    'Full stack developer specialising in turning complex business requirements into scalable enterprise applications with C#, .NET, Angular and SQL Server. ' +
+    'Full stack developer specializing in turning complex business requirements into scalable enterprise applications with C#, .NET, Angular and SQL Server. ' +
     'Experienced in financial-services platforms, service-oriented back-ends, third-party API integrations and AI-assisted development workflows.',
   experience: [
     {
       company: 'FS Technosol LLP',
-      period: '',
+      title: '.NET Developer',
+      period: 'Jul 2023 – Present',
       projects: [
         {
           title: 'Enterprise Lending & Dealer Platform',
-          role: '.NET Developer',
           highlights: [
-            'Built new WPF screens (MVC / MVVM) and a CRM dealer module with dedicated schema objects on .NET Framework 4.8.',
+            'Built new WPF screens (MVVM) and a CRM dealer module with dedicated schema objects on .NET Framework 4.8.',
             'Maintained a layer of ~60 ASP.NET / WCF and REST services on IIS integrating credit bureaus, payments, Twilio, SendGrid, SignNow, Telerik and GenAI providers.',
             'Wrote T-SQL stored procedures, functions and views to team standards, reducing data-retrieval latency by ~30%.',
             'Ran an AI-assisted development, code-review and QA workflow (Claude Code, GitHub Copilot) with PowerShell automation for ticket routing and sandbox database promotion.',
@@ -112,7 +115,6 @@ export const RESUME = {
         },
         {
           title: 'Self-Service Auto Loan Borrower Portal',
-          role: '.NET Full Stack Developer',
           highlights: [
             'Built an Angular SPA (NgRx, Angular Material, Tailwind) guiding borrowers through OTP sign-in, offer review, document upload, e-signing and AutoPay enrollment.',
             'Integrated the Veriff SDK for identity verification and a versioned C# REST API writing to the loan-origination database.',
@@ -121,21 +123,20 @@ export const RESUME = {
         },
         {
           title: 'Multi-Site Enterprise Web Platform',
-          role: '.NET Developer',
           highlights: [
             'Developed and supported 5 interconnected enterprise websites on C#, .NET MVC and shared web services.',
-            'Optimised MSSQL stored procedures and functions for heavy CRUD workloads, improving API response times by ~25%.',
+            'Optimized MSSQL stored procedures and functions for heavy CRUD workloads, improving API response times by ~25%.',
           ],
         },
       ],
     },
     {
       company: 'Rudrani Technologies',
-      period: '',
+      title: '.NET Full Stack Developer',
+      period: 'Dec 2022 – Mar 2023',
       projects: [
         {
           title: 'Traveler Ticket Booking',
-          role: '.NET Full Stack Developer',
           highlights: [
             'Designed the .NET Core API for flight, bus and hotel bookings with JWT authentication.',
             'Integrated third-party real-time availability and pricing APIs using asynchronous calls to keep latency low.',
@@ -145,20 +146,27 @@ export const RESUME = {
     },
     {
       company: 'Nexgile Technologies',
-      period: '',
+      title: 'Associate Software Engineer',
+      period: 'Apr 2021 – Jul 2022',
       projects: [
         {
           title: 'Agxcel Application',
-          role: 'Associate Software Engineer',
           highlights: [
             'Developed responsive Angular screens to control field machinery and fertilizer Injection Units.',
-            'Integrated .NET Core APIs with senior developers in Agile sprints; zero critical production failures at rollout.',
+            'Integrated .NET Core APIs with senior developers and refined the UI from usability feedback in Agile sprints.',
           ],
         },
       ],
     },
   ],
-  education: [] as { degree: string; institution: string; period: string }[],
+  education: [
+    {
+      degree: 'B.Tech, Electronics and Communication Engineering',
+      institution: 'Jawaharlal Nehru Technological University, Kakinada',
+      period: 'Jul 2016 – Oct 2020',
+      grade: 'CGPA 7.25',
+    },
+  ],
 };
 
 export const SKILL_GROUPS = [
@@ -166,13 +174,13 @@ export const SKILL_GROUPS = [
     name: 'Languages',
     icon: 'code',
     blurb: 'Writing clean, typed and maintainable code.',
-    skills: ['C#', 'TypeScript', 'T-SQL', 'PowerShell', 'HTML', 'CSS', 'JavaScript', 'Xaml'],
+    skills: ['C#', 'TypeScript', 'T-SQL', 'PowerShell', 'HTML', 'CSS', 'JavaScript', 'XAML'],
   },
   {
     name: 'Frameworks',
     icon: 'layers',
     blurb: 'Building robust back-ends and modern front-ends.',
-    skills: ['ASP.NET', 'ASP.NET MVC', '.NET Framework 4.8', '.NET Core', 'ADO .NET', 'WPF / MVVM', 'Angular', 'Angular Material', 'Entity Framework'],
+    skills: ['ASP.NET', 'ASP.NET MVC', '.NET Framework 4.8', '.NET Core', 'ADO.NET', 'WPF / MVVM', 'Angular', 'Angular Material', 'Entity Framework'],
   },
   {
     name: 'Services & Integrations',
@@ -184,12 +192,12 @@ export const SKILL_GROUPS = [
     name: 'Tools',
     icon: 'construction',
     blurb: 'Shipping confidently with a proven toolchain.',
-    skills: ['Visual Studio', 'SSMS', 'VS code', 'TFS', 'Git', 'GitHub Actions', 'Postman', 'Jira'],
+    skills: ['Visual Studio', 'SSMS', 'VS Code', 'TFS', 'Git', 'GitHub Actions', 'Postman', 'Jira'],
   },
   {
     name: 'AI & Automation',
     icon: 'auto_awesome',
     blurb: 'Using AI agents and scripts to ship faster with consistent quality.',
-    skills: ['Claude Code', 'GitHub Copilot', 'Agentic Workflows', 'AI Code Review', 'Prompt Engineering', 'PowerShell Automation', 'Playwright'],
+    skills: ['Claude Code', 'GitHub Copilot', 'Agentic Workflows', 'AI Code Review', 'Prompt Engineering', 'PowerShell Automation'],
   },
 ];

@@ -6,7 +6,7 @@
 
 <article class="sheet">
   <header class="head">
-    <h1>{{ profile.name }}</h1>
+    <h1>{{ resume.fullName }}</h1>
     <p class="title">{{ profile.role }}</p>
     <p class="contact">
       @if (resume.location) {
@@ -14,7 +14,6 @@
       }
       <span>{{ profile.phone }}</span>
       <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-      <a [href]="profile.linkedIn" target="_blank" rel="noopener">{{ linkedInLabel }}</a>
     </p>
   </header>
 
@@ -38,14 +37,12 @@
     @for (job of resume.experience; track job.company) {
       <div class="job">
         <div class="row">
-          <h3>{{ job.company }}</h3>
-          @if (job.period) {
-            <span class="period">{{ job.period }}</span>
-          }
+          <div><h3>{{ job.company }}</h3><span class="job-title"> | {{ job.title }}</span></div>
+          <span class="period">{{ job.period }}</span>
         </div>
         @for (project of job.projects; track project.title) {
           <div class="project">
-            <p class="project-head"><strong>{{ project.title }}</strong> | {{ project.role }}</p>
+            <p class="project-head"><strong>{{ project.title }}</strong></p>
             <ul>
               @for (point of project.highlights; track point) {
                 <li>{{ point }}</li>
@@ -62,10 +59,19 @@
       <h2>Education</h2>
       @for (edu of resume.education; track edu.degree) {
         <div class="row">
-          <p><strong>{{ edu.degree }}</strong>, {{ edu.institution }}</p>
+          <h3>{{ edu.institution }}</h3>
           <span class="period">{{ edu.period }}</span>
         </div>
+        <p>{{ edu.degree }}@if (edu.grade) {<span> | {{ edu.grade }}</span>}</p>
       }
     </section>
   }
+
+  <section>
+    <h2>Additional Links</h2>
+    <p class="links">
+      <span>LinkedIn: <a [href]="profile.linkedIn" target="_blank" rel="noopener">{{ linkedInLabel }}</a></span>
+      <span>Portfolio: <a [href]="resume.portfolio" target="_blank" rel="noopener">{{ portfolioLabel }}</a></span>
+    </p>
+  </section>
 </article>
