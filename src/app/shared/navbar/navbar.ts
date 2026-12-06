@@ -45,7 +45,7 @@ export class Navbar implements OnInit {
   readonly routeLinks = [
     { label: 'Thoughts', path: '/thoughts', icon: 'lightbulb' },
     { label: 'Contact', path: '/contact', icon: 'mail' },
-    { label: 'Mini Projects', path: '/mini-projects', icon: 'widgets' },
+    { label: 'Playground', path: '/playground', icon: 'widgets' },
   ];
 
   readonly currentThemeId = signal(DEFAULT_THEME);

@@ -6,13 +6,13 @@ import { Reveal } from '../../shared/reveal/reveal';
 const GAMES = 'https://i-am-mallikarjuna.github.io/html-games';
 
 @Component({
-  selector: 'app-mini-projects',
+  selector: 'app-playground',
   standalone: true,
   imports: [MatIconModule, Reveal],
-  templateUrl: './mini-projects.html',
-  styleUrl: './mini-projects.scss',
+  templateUrl: './playground.html',
+  styleUrl: './playground.scss',
 })
-export class MiniProjects {
+export class Playground {
   readonly projects = [
     { emoji: '🚀', title: '3D Cosmic Arcade Shooter', path: `${GAMES}/3D%20Cosmic%20Arcade%20Shooter.html`, description: 'A 3D arcade space shooter game.' },
     { emoji: '🛸', title: '3D Drone Light Show Generator', path: `${GAMES}/3D%20Drone%20Light%20Show%20Generator.html`, description: 'Create and watch 3D drone light shows.' },

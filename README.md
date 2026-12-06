@@ -5,7 +5,7 @@ Personal portfolio of Mallikarjuna — .NET Full Stack Developer — built with 
 ## Features
 
 - Seven switchable themes (Light, Dark, Enterprise, Developer, Minimalist, Iron Man, Batman) driven by CSS variables in `src/styles.scss`
-- Animated hero, skills, featured projects with case-study dialogs, and a searchable "Lab" of mini projects
+- Animated hero, skills, featured projects with case-study dialogs, and a searchable "Playground" of mini projects
 - Scroll-reveal animations (`src/app/shared/reveal`) that respect `prefers-reduced-motion`
 - Profile, project and skill content lives in `src/app/core/data/profile.ts`
 

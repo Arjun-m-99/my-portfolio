@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MiniProjects } from './mini-projects';
+import { Playground } from './playground';
 
-describe('MiniProjects', () => {
-  let component: MiniProjects;
-  let fixture: ComponentFixture<MiniProjects>;
+describe('Playground', () => {
+  let component: Playground;
+  let fixture: ComponentFixture<Playground>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MiniProjects],
+      imports: [Playground],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MiniProjects);
+    fixture = TestBed.createComponent(Playground);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
