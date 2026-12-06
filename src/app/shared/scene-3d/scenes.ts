@@ -184,13 +184,13 @@ function batman(): ThemeScene {
     group: g,
     layout(halfW, halfH) {
       const narrow = halfW < halfH;
-      const k = Math.min(halfW * 0.42, halfH * 0.6) / 2.7;
+      const k = Math.min(halfW * (narrow ? 0.58 : 0.42), halfH * 0.6) / 2.7;
       signal.scale.setScalar(Math.min(k, 1.2));
       // On portrait screens, push the signal up to just below the navbar (2.2 = corona half-height).
       const sy = narrow ? halfH * 0.85 - 2.2 * signal.scale.y : halfH * 0.42;
-      signal.position.set(halfW * (narrow ? 0.36 : 0.48), sy, -1);
+      signal.position.set(halfW * (narrow ? 0.3 : 0.48), sy, -1);
       // Lamp sits in the bottom-left corner, aimed at the signal and tilted toward the viewer so the lens reads as an ellipse.
-      const ls = Math.min(halfW, halfH) * 0.24;
+      const ls = Math.min(halfW, halfH) * (narrow ? 0.3 : 0.24);
       lamp.scale.setScalar(ls);
       lamp.position.set(-halfW + ls * 0.75, -halfH + ls * 0.75, -1);
       // Tilt is measured from the camera's line of sight, so the lens keeps the same oblique look in the corner.
