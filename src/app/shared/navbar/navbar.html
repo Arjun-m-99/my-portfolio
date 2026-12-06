@@ -46,9 +46,9 @@
 
 <mat-menu #mobileMenu="matMenu" xPosition="before">
   @for (link of sectionLinks; track link.href) {
-    <a mat-menu-item [href]="link.href">{{ link.label }}</a>
+    <a mat-menu-item [href]="link.href"><mat-icon>{{ link.icon }}</mat-icon><span>{{ link.label }}</span></a>
   }
   @for (link of routeLinks; track link.path) {
-    <a mat-menu-item [routerLink]="link.path">{{ link.label }}</a>
+    <a mat-menu-item [routerLink]="link.path"><mat-icon>{{ link.icon }}</mat-icon><span>{{ link.label }}</span></a>
   }
 </mat-menu>

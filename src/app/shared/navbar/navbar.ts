@@ -37,15 +37,15 @@ export class Navbar implements OnInit {
   ];
 
   readonly sectionLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
+    { label: 'Home', href: '#home', icon: 'home' },
+    { label: 'Skills', href: '#skills', icon: 'psychology' },
+    { label: 'Projects', href: '#projects', icon: 'work' },
   ];
 
   readonly routeLinks = [
-    { label: 'Thoughts', path: '/thoughts' },
-    { label: 'Contact', path: '/contact' },
-    { label: 'Mini Projects', path: '/mini-projects' },
+    { label: 'Thoughts', path: '/thoughts', icon: 'lightbulb' },
+    { label: 'Contact', path: '/contact', icon: 'mail' },
+    { label: 'Mini Projects', path: '/mini-projects', icon: 'widgets' },
   ];
 
   readonly currentThemeId = signal(DEFAULT_THEME);
