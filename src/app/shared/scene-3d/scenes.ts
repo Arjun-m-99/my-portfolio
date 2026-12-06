@@ -35,6 +35,8 @@ function batShape() {
   return shape;
 }
 
+const CAMERA_Z = 9;
+
 const cssColor = (name: string, fallback: string) =>
   getComputedStyle(document.body).getPropertyValue(name).trim() || fallback;
 
@@ -134,10 +136,9 @@ function batman(): ThemeScene {
     new THREE.LineSegments(new THREE.EdgesGeometry(batGeo, 30), lineMat(yellow, 0.6)),
   );
 
-  // Searchlight: unit cones with the tip at the origin and the base at y = 1, stretched toward the signal.
-  const cone = () => {
-    const geo = new THREE.ConeGeometry(1, 1, 48, 1, true);
-    geo.rotateX(Math.PI);
+  // Beam: open frustum from the lens (y = 0, radius r0) to the signal (y = 1, radius 1).
+  const cone = (r0: number) => {
+    const geo = new THREE.CylinderGeometry(1, r0, 1, 48, 1, true);
     geo.translate(0, 0.5, 0);
     // Fade along the beam (additive blending, so darker = more transparent).
     const pos = geo.getAttribute('position');
@@ -146,13 +147,37 @@ function batman(): ThemeScene {
     return geo;
   };
   const beamMat = (o: number) => Object.assign(glowMat(yellow, o), { side: THREE.DoubleSide, vertexColors: true });
-  const outerBeam = new THREE.Mesh(cone(), beamMat(0.08));
-  const innerBeam = new THREE.Mesh(cone(), beamMat(0.1));
-  const lamp = new THREE.Mesh(new THREE.CircleGeometry(1, 48), glowMat('#fff3b0', 0.8));
-  const lampGlow = new THREE.Mesh(new THREE.CircleGeometry(1, 48), glowMat(yellow, 0.25));
+  const outerBeam = new THREE.Mesh(cone(0.5), beamMat(0.08));
+  const innerBeam = new THREE.Mesh(cone(0.5), beamMat(0.1));
+
+  // Searchlight on the ground: metal drum with a glowing lens and bat stencil; local +z is the lens normal.
+  const steel = new THREE.MeshStandardMaterial({ color: '#6b7280', metalness: 0.7, roughness: 0.3 });
+  const drumGeo = new THREE.CylinderGeometry(1, 0.92, 0.7, 48);
+  drumGeo.rotateX(Math.PI / 2);
+  drumGeo.translate(0, 0, -0.4);
+  const lensGeo = new THREE.CircleGeometry(0.86, 48);
+  const stencilGeo = new THREE.ShapeGeometry(batShape(), 12);
+  stencilGeo.center();
+  stencilGeo.scale(0.38, 0.38, 1);
+  const stencil = new THREE.Mesh(stencilGeo, new THREE.MeshBasicMaterial({ color: '#0b0c10' }));
+  stencil.position.z = 0.03;
+  const lampGlow = new THREE.Mesh(new THREE.CircleGeometry(1.25, 48), glowMat(yellow, 0.22));
+  lampGlow.position.z = -0.01;
+  const lamp = new THREE.Group();
+  lamp.add(
+    new THREE.Mesh(drumGeo, steel),
+    new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.08, 16, 64), steel),
+    new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.03, 12, 64), steel),
+    lampGlow,
+    new THREE.Mesh(lensGeo, glowMat('#fff8dc', 0.95)),
+    stencil,
+  );
+  const lampLight = new THREE.PointLight('#fff3b0', 6, 4);
+  lampLight.position.z = 0.8;
+  lamp.add(lampLight);
 
   const light = new THREE.PointLight(yellow, 25, 10);
-  g.add(outerBeam, innerBeam, lampGlow, lamp, signal, light);
+  g.add(outerBeam, innerBeam, lamp, signal, light);
 
   const up = new THREE.Vector3(0, 1, 0);
   return {
@@ -162,17 +187,31 @@ function batman(): ThemeScene {
       const k = Math.min(halfW * 0.42, halfH * 0.6) / 2.7;
       signal.scale.setScalar(Math.min(k, 1.2));
       signal.position.set(halfW * (narrow ? 0.3 : 0.48), halfH * (narrow ? 0.5 : 0.42), -1);
-      const src = new THREE.Vector3(-halfW * 0.98, -halfH * 0.98, -1);
-      lamp.position.copy(src);
-      lamp.scale.setScalar(0.12);
-      lampGlow.position.copy(src);
-      lampGlow.scale.setScalar(0.3);
+      // Lamp sits in the bottom-left corner, aimed at the signal and tilted toward the viewer so the lens reads as an ellipse.
+      const ls = Math.min(halfW, halfH) * 0.24;
+      lamp.scale.setScalar(ls);
+      lamp.position.set(-halfW + ls * 0.75, -halfH + ls * 0.75, -1);
+      // Tilt is measured from the camera's line of sight, so the lens keeps the same oblique look in the corner.
+      const toCam = new THREE.Vector3(0, 0, CAMERA_Z).sub(lamp.position).normalize();
+      const aim = signal.position.clone().sub(lamp.position).projectOnPlane(toCam).normalize();
+      const axis = toCam.multiplyScalar(Math.cos(0.95)).addScaledVector(aim, Math.sin(0.95));
+      lamp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), axis);
+      // Keep the stencil upright on screen: roll the lamp so its local +y projects to screen up.
+      const yNow = new THREE.Vector3(0, 1, 0).applyQuaternion(lamp.quaternion);
+      const yWant = new THREE.Vector3(0, 1, 0).projectOnPlane(axis).normalize();
+      const roll = Math.atan2(yNow.clone().cross(yWant).dot(axis), yNow.dot(yWant));
+      lamp.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(axis, roll));
       light.position.set(signal.position.x, signal.position.y, 2.5);
+
+      const src = lamp.position.clone().addScaledVector(axis, ls * 0.05);
       const dir = signal.position.clone().sub(src);
       const len = dir.length();
       const q = new THREE.Quaternion().setFromUnitVectors(up, dir.normalize());
       const r = 1.7 * signal.scale.x;
       for (const [beam, w] of [[outerBeam, 1], [innerBeam, 0.55]] as const) {
+        const r0 = (ls * 0.86 * (w === 1 ? 1 : 0.7)) / (r * w);
+        beam.geometry.dispose();
+        beam.geometry = cone(Math.min(r0, 1));
         beam.position.copy(src);
         beam.quaternion.copy(q);
         beam.scale.set(r * w, len, r * w);
@@ -182,7 +221,7 @@ function batman(): ThemeScene {
       const flicker = Math.sin(t * 3.1) * 0.04 + Math.sin(t * 7.3) * 0.02;
       (disc.material as THREE.MeshBasicMaterial).opacity = 0.5 + flicker;
       (innerBeam.material as THREE.MeshBasicMaterial).opacity = 0.1 + flicker * 0.3;
-      lampGlow.scale.setScalar(0.3 + Math.sin(t * 2.2) * 0.03);
+      lampGlow.scale.setScalar(1 + Math.sin(t * 2.2) * 0.06);
     },
   };
 }
@@ -330,7 +369,7 @@ export function createBackdrop(canvas: HTMLCanvasElement, reducedMotion: boolean
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.z = 9;
+  camera.position.z = CAMERA_Z;
   scene.add(new THREE.AmbientLight('#ffffff', 0.6));
   const key = new THREE.DirectionalLight('#ffffff', 2);
   key.position.set(3, 4, 6);
