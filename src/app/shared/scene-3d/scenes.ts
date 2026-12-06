@@ -95,8 +95,6 @@ function ironman(): ThemeScene {
   return {
     group: g,
     update(t) {
-      g.rotation.y = Math.sin(t * 0.35) * 0.6;
-      g.rotation.x = Math.sin(t * 0.25) * 0.25;
       coils.rotation.z = t * 0.25;
       dashes.rotation.z = -t * 0.9;
       halo.scale.setScalar(1 + Math.sin(t * 2.4) * 0.12);
