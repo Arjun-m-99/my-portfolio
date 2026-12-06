@@ -339,7 +339,6 @@ export function createBackdrop(canvas: HTMLCanvasElement, reducedMotion: boolean
   let current: ThemeScene | null = null;
   let themeName = '';
   let raf = 0;
-  const pointer = { x: 0, y: 0 };
   const clock = new THREE.Clock();
 
   const layout = () => {
@@ -360,8 +359,6 @@ export function createBackdrop(canvas: HTMLCanvasElement, reducedMotion: boolean
   const frame = () => {
     if (!current) return;
     current.update(clock.getElapsedTime());
-    scene.rotation.y += (pointer.x * 0.25 - scene.rotation.y) * 0.05;
-    scene.rotation.x += (pointer.y * 0.15 - scene.rotation.x) * 0.05;
     renderer.render(scene, camera);
   };
 
@@ -388,14 +385,9 @@ export function createBackdrop(canvas: HTMLCanvasElement, reducedMotion: boolean
     current = null;
   };
 
-  const onPointer = (e: PointerEvent) => {
-    pointer.x = e.clientX / window.innerWidth - 0.5;
-    pointer.y = e.clientY / window.innerHeight - 0.5;
-  };
   const onVisibility = () => (document.hidden ? cancelAnimationFrame(raf) : start());
 
   window.addEventListener('resize', layout);
-  if (!reducedMotion) window.addEventListener('pointermove', onPointer, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
 
   return {
@@ -420,7 +412,6 @@ export function createBackdrop(canvas: HTMLCanvasElement, reducedMotion: boolean
       cancelAnimationFrame(raf);
       disposeScene();
       window.removeEventListener('resize', layout);
-      window.removeEventListener('pointermove', onPointer);
       document.removeEventListener('visibilitychange', onVisibility);
       renderer.dispose();
     },
