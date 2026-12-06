@@ -15,6 +15,7 @@ const GAMES = 'https://i-am-mallikarjuna.github.io/retro-games';
 export class Playground {
   readonly projects = [
     { emoji: '🌌', title: 'Starship Tunnel 3D', path: `${GAMES}/Starship%20Tunnel%203D.html`, description: '3D neon remake of the cave shooter, with portals between missions.' },
+    { emoji: '💠', title: 'Arc Reactor', path: `${GAMES}/arc-reactor/`, description: 'Animated 3D arc reactor built in the three.js editor.' },
     { emoji: '🛰️', title: 'Starship Tunnel', path: `${GAMES}/Starship%20Tunnel.html`, description: 'Retro cave shooter inspired by the Nokia 2600 classic.' },
     { emoji: '🚀', title: '3D Cosmic Arcade Shooter', path: `${GAMES}/3D%20Cosmic%20Arcade%20Shooter.html`, description: 'A 3D arcade space shooter game.' },
     { emoji: '🛸', title: '3D Drone Light Show Generator', path: `${GAMES}/3D%20Drone%20Light%20Show%20Generator.html`, description: 'Create and watch 3D drone light shows.' },
