@@ -103,7 +103,7 @@ export const PROJECTS: Project[] = [
 export const RESUME = {
   fullName: 'Mallikarjuna Rao Akunuri',
   location: 'Hyderabad, India',
-  portfolio: 'https://i-am-mallikarjuna.github.io/my-portfolio/',
+  portfolio: 'https://i-am-mallikarjuna.github.io/',
   // Portfolio skills that are too vague for a resume.
   skillsExclude: ['Agentic Workflows', 'Prompt Engineering'],
   summary:

@@ -21,7 +21,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "baseHref": "/my-portfolio/",
+            "baseHref": "/",
             "outputPath": "dist/my-portfolio-ui",
             "index": "src/index.html",
             "browser": "src/main.ts",
