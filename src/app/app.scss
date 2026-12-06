@@ -90,6 +90,11 @@
     display: block;
 }
 
+/* The 3D scene replaces the flat watermarks once WebGL has loaded */
+:host-context(.has-3d) .watermark {
+    display: none;
+}
+
 :host-context(.theme-minimalist) .blob {
     display: none;
 }

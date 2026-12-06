@@ -3,11 +3,12 @@ import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
+import { Scene3d } from './shared/scene-3d/scene-3d';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Navbar, Footer, RouterOutlet],
+  imports: [Navbar, Footer, RouterOutlet, Scene3d],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
