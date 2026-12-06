@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CustomPageService } from '../../core/services/custom-page';
+import { ThoughtsService } from '../../core/services/thoughts';
 
 @Component({
   selector: 'app-add-content',
@@ -14,16 +14,16 @@ import { CustomPageService } from '../../core/services/custom-page';
 export class AddContent {
   newText = '';
   isSaving = false;
-  private customPageService = inject(CustomPageService);
+  private thoughtsService = inject(ThoughtsService);
   private router = inject(Router);
 
   save() {
     if (this.newText.trim()) {
       this.isSaving = true;
-      this.customPageService.saveContent(this.newText)
+      this.thoughtsService.saveContent(this.newText)
         .then(() => {
           this.isSaving = false;
-          this.router.navigate(['/custom-page']);
+          this.router.navigate(['/thoughts']);
         })
         .catch((err) => {
           console.error('Save failed', err);

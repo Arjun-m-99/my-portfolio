@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 @Injectable({
   providedIn: 'root',
 })
-export class CustomPageService {
+export class ThoughtsService {
   private http = inject(HttpClient);
 
   // PASTE YOUR GOOGLE WEB APP URL HERE:

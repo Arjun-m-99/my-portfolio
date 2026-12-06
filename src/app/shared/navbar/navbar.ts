@@ -43,7 +43,7 @@ export class Navbar implements OnInit {
   ];
 
   readonly routeLinks = [
-    { label: 'Custom Page', path: '/custom-page' },
+    { label: 'Thoughts', path: '/thoughts' },
     { label: 'Contact', path: '/contact' },
     { label: 'Mini Projects', path: '/mini-projects' },
   ];

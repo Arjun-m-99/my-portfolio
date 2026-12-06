@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CustomPage } from './custom-page';
+import { Thoughts } from './thoughts';
 
-describe('CustomPage', () => {
-  let component: CustomPage;
-  let fixture: ComponentFixture<CustomPage>;
+describe('Thoughts', () => {
+  let component: Thoughts;
+  let fixture: ComponentFixture<Thoughts>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CustomPage],
+      imports: [Thoughts],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CustomPage);
+    fixture = TestBed.createComponent(Thoughts);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

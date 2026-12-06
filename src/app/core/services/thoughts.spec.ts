@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { CustomPageService } from './custom-page';
+import { ThoughtsService } from './thoughts';
 
-describe('CustomPageService', () => {
-  let service: CustomPageService;
+describe('ThoughtsService', () => {
+  let service: ThoughtsService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(CustomPageService);
+    service = TestBed.inject(ThoughtsService);
   });
 
   it('should be created', () => {

@@ -1,16 +1,16 @@
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { CustomPageService } from '../../core/services/custom-page';
+import { ThoughtsService } from '../../core/services/thoughts';
 
 @Component({
-  selector: 'app-custom-page',
+  selector: 'app-thoughts',
   imports: [CommonModule, DatePipe, MatIconModule],
-  templateUrl: './custom-page.html',
-  styleUrl: './custom-page.scss',
+  templateUrl: './thoughts.html',
+  styleUrl: './thoughts.scss',
 })
-export class CustomPage implements OnInit {
-  private customPageService = inject(CustomPageService);
+export class Thoughts implements OnInit {
+  private thoughtsService = inject(ThoughtsService);
   private cdr = inject(ChangeDetectorRef);
   pageContent: any[] = [];
   isLoading = true;
@@ -18,7 +18,7 @@ export class CustomPage implements OnInit {
 
   async ngOnInit() {
     try {
-      this.pageContent = await this.customPageService.getContent();
+      this.pageContent = await this.thoughtsService.getContent();
     } catch (err) {
       console.error('Failed to load content', err);
       this.errorMessage = 'Failed to load content from Google Sheets.';

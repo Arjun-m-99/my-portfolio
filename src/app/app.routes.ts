@@ -3,7 +3,7 @@ import { Wildcard } from './features/wildcard/wildcard';
 import { Home } from './features/home/home';
 import { MiniProjects } from './features/mini-projects/mini-projects';
 import { AddContent } from './features/add-content/add-content';
-import { CustomPage } from './features/custom-page/custom-page';
+import { Thoughts } from './features/thoughts/thoughts';
 import { Destruction } from './features/destruction/destruction';
 import { Resume } from './features/resume/resume';
 
@@ -13,7 +13,8 @@ export const routes: Routes = [
     { path: 'resume', component: Resume },
     { path: 'mini-projects', component: MiniProjects},
     { path: 'add', component: AddContent },
-    { path: 'custom-page', component: CustomPage },
+    { path: 'thoughts', component: Thoughts },
+    { path: 'custom-page', redirectTo: 'thoughts' },
     { path: 'destruct', component: Destruction},
     { path: '**', redirectTo: '' }
 ];
