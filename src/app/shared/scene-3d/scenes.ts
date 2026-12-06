@@ -186,7 +186,9 @@ function batman(): ThemeScene {
       const narrow = halfW < halfH;
       const k = Math.min(halfW * 0.42, halfH * 0.6) / 2.7;
       signal.scale.setScalar(Math.min(k, 1.2));
-      signal.position.set(halfW * (narrow ? 0.3 : 0.48), halfH * (narrow ? 0.5 : 0.42), -1);
+      // On portrait screens, push the signal up to just below the navbar (2.2 = corona half-height).
+      const sy = narrow ? halfH * 0.85 - 2.2 * signal.scale.y : halfH * 0.42;
+      signal.position.set(halfW * (narrow ? 0.36 : 0.48), sy, -1);
       // Lamp sits in the bottom-left corner, aimed at the signal and tilted toward the viewer so the lens reads as an ellipse.
       const ls = Math.min(halfW, halfH) * 0.24;
       lamp.scale.setScalar(ls);
